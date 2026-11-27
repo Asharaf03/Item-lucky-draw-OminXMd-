@@ -13,6 +13,8 @@ Its full source is in `video/` of this repo and in `templates/` beside this file
 1. **Gather**: list the Drive folder, download everything (the folder is shared "anyone with link":
    `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`).
    The main talking clip is the long one; short 2–4 s clips are B-roll; images are overlays.
+   **Use only the overlay clips the story needs**: drop near-duplicates (pick the best of similar shots),
+   clips that only show the host again, and duplicate uploads. List kept vs dropped clips in the storyboard.
 2. **Transcribe** (Malay): `openai-whisper` model `turbo`, `language="ms"`, word timestamps.
    Then split on silences (`silencedetect=n=-32dB:d=0.12`) and transcribe each region (`templates/regions.py`)
    to find fillers and retakes precisely. Fix names in the transcript before anything else.
