@@ -55,8 +55,9 @@ stroke, colour per meaning (gold default, red for RM/price/date/urgency, white n
 big pops (back.out) on the keyword's spoken time.
 
 **Overlays**:
-- Persistent logos: organiser top-left, association badge top-right (white background cut out / circle-masked).
-  On the line that names them, each flies to centre (scale ~2.7) and back.
+- Persistent corner logos (organiser top-left, association badge top-right) are **optional — ask in the storyboard**.
+  The lucky-draw video had them; the Ring Titanium video was asked to have none (logo only on the end card).
+  When used: white background cut out / circle-masked, each flies to centre (scale ~2.7) and back when named.
 - Cue B-roll clips as **video windows**: 330×587, 7 px gold border, 30 px radius, gold label chip, slide in with a 4° tilt.
   Put them at y≈700–1290 on the side away from the face, never over the behind-text band or captions.
 - Photos as white-bordered cards; prices as red tags; "RM55?!" / "BAJU TERHAD!" as red stamps with a shake;
