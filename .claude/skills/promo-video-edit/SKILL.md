@@ -86,7 +86,7 @@ Approved structure from the Ring Titanium promo (Immortal Cue Station, host Acap
   drawn in sequence. Only state facts the speaker said.
 - **Palette**: night violet `#0d0b16`, titanium silver gradient text, gold `#f2c230`, red `#ff3131`.
 - **Score** (`audio_drama.py`): drone + tremolo strings + heartbeats until the reveal, braams on reveals, hard silences,
-  then 90 BPM taiko + string ostinato (D minor), final chord on the end card. Heartbeats inside silences go on the SFX track.
+  then (user preference) **suspense all the way**: `score_suspense` — drone + 100 BPM bass ostinato with semitone tension + ticking clock from the intro to the end, sparse taiko after the reveal, ending on a tense chord; music ~10 dB under the voice. Extra SFX: glitch, subdrop, boom on every behind-word, revswell before every reveal, stinger, bigriser through the pre-reveal silence. Heartbeats inside silences go on the SFX track.
 - Keep every overlay off the face: for a seated host, use the wall above the head and the torso band just above captions.
 
 ## Pipeline (templates/)

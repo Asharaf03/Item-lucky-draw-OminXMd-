@@ -138,6 +138,101 @@ def score(total, reveal, silences, end_hit):
         out *= g
     return out
 
+
+# ---------- extra suspense SFX ----------
+def revswell(d=1.0):
+    t = t_(d); n = hp(noise(d), 1800) * (t / d) ** 3
+    tone = sum(np.sin(2*np.pi*midi(m)*t) for m in (74, 75, 81)) / 3 * (t / d) ** 2.5 * 0.35
+    x = n + tone; x[-int(0.01*SR):] *= np.linspace(1, 0, int(0.01*SR))
+    return norm(x, 0.8)
+
+def subdrop(d=1.2):
+    t = t_(d); return norm(sweep(70, 24, d) * np.exp(-t * 2.2), 0.95)
+
+def boom():
+    d = 1.0; t = t_(d)
+    b = sweep(90, 32, 0.4); b = np.concatenate([b, np.sin(2*np.pi*32*t_(d - 0.4))]) [:len(t)] * np.exp(-t * 3)
+    b[: int(0.05*SR)] += lp(noise(0.05), 800) * np.linspace(1, 0, int(0.05*SR)) * 0.6
+    return norm(b, 0.95)
+
+def glitch():
+    d = 0.35; x = np.zeros(int(d*SR))
+    for k in range(7):
+        a = rng.uniform(0, d - 0.04); L = int(rng.uniform(0.01, 0.04) * SR); i = int(a*SR)
+        seg = np.round(rng.standard_normal(L) * 3) / 3 * rng.uniform(0.3, 1)
+        x[i:i+L] += bp(seg, rng.uniform(300, 1500), 6000)
+    return norm(x, 0.6)
+
+def stinger():
+    d = 1.6; t = t_(d)
+    v = sum(saw(midi(m), d) for m in (74, 75, 80, 86)) / 4
+    v = hp(lp(v, 6000), 400) * (0.6 + 0.4*np.sin(2*np.pi*13*t)) * np.minimum(1, t / 0.02) * np.exp(-t * 2.2)
+    return norm(v, 0.8)
+
+def bigriser(d=1.3):
+    t = t_(d)
+    n = hp(noise(d), 1200) * (t / d) ** 2.2
+    s = sweep(110, 880, d) * (t / d) ** 1.8 * 0.4 + sweep(116, 932, d) * (t / d) ** 1.8 * 0.3
+    return norm(n + s, 0.85)
+
+SFX.update({"revswell": revswell, "revswell_s": lambda: revswell(0.6) * 0.8, "subdrop": subdrop, "boom": boom,
+            "glitch": glitch, "stinger": stinger, "bigriser": bigriser})
+
+# ---------- full-length suspense score ----------
+def score_suspense(total, reveal, silences, end_hit):
+    n = int(total * SR); out = np.zeros(n + 4 * SR)
+    def put(x, at, g=1.0):
+        i = int(at * SR)
+        if 0 <= i < len(out): out[i:i+len(x)] += x[: len(out) - i] * g
+    BPM = 100; beat = 60 / BPM; bar = beat * 4
+    # intensity curve 0..1 over the film
+    def inten(t):
+        pts = [(0, .55), (4.5, .9), (6.57, .45), (16.5, .55), (23.97, .7), (30.0, .95), (reveal, 1.0), (47, .8), (54.9, 1.0), (end_hit, 1.0)]
+        for (a, va), (b, vb) in zip(pts, pts[1:]):
+            if a <= t <= b: return va + (vb - va) * (t - a) / (b - a)
+        return pts[-1][1]
+    # 1) drone bed whole film
+    d = total; dr = drone(d, 26); put(dr * 0.8, 0)
+    sub = np.sin(2*np.pi*36.7*t_(d)) * 0.35 * (0.7 + 0.3*np.sin(2*np.pi*0.2*t_(d))); put(sub, 0)
+    # 2) dissonant high tremolo cluster swells (hook, pre-price, pre-CTA)
+    for a, b, g in ((0.0, 4.5, .55), (23.97, 30.0, .6), (50.5, 54.9, .5)):
+        dd = b - a; tr = tremolo([74, 75, 81], dd, 13); env = (t_(dd) / dd) ** 1.6
+        put(hp(tr, 500) * env * g, a)
+    # 3) heartbeat in hook (accelerating)
+    hb = 0.0; per = 0.95
+    while hb < 4.4:
+        put(heartbeat() * 0.85, hb); hb += per; per = max(0.5, per * 0.88)
+    # 4) bass ostinato + ticking clock from intro to end (thriller pulse)
+    pat = [26, 26, 26, 27, 26, 26, 26, 29]          # D D D Eb D D D F (8ths) — semitone tension
+    chords = [26, 22, 19, 21]                        # Dm Bb Gm A (A = unresolved dominant)
+    T, Tm = taiko(), tom()
+    k = 0; t0 = 6.57
+    while t0 + k * beat / 2 < end_hit - 0.05:
+        at = t0 + k * beat / 2; b = int((k // 8)); ci = b % 4; I = inten(at)
+        root = chords[ci] + (pat[k % 8] - 26)
+        note = lp(saw(midi(root), beat / 2 * 0.85), 380 + 900 * I) * env_exp(beat / 2 * 0.85, 6)
+        put(note * (0.35 + 0.35 * I), at)
+        if k % 2 == 0: put(base.tick(2400 if (k // 2) % 2 == 0 else 1800, 0.02) * (0.25 + 0.2 * I), at)
+        if at >= reveal - 0.01:
+            if k % 8 == 0: put(T, at, 0.9 * I)
+            if k % 8 == 5: put(T, at, 0.55 * I)
+            if k % 16 == 14: put(Tm, at); put(tom(120), at + beat / 4)
+            if k % 8 == 0:
+                st = sum(saw(midi(m), bar) for m in (chords[ci] + 24, chords[ci] + 27, chords[ci] + 31)) / 3
+                st = lp(st, 1800) * (0.6 + 0.4*np.sin(2*np.pi*12*t_(bar))) * np.minimum(1, t_(bar) / 0.2) * np.minimum(1, (bar - t_(bar)) / 0.2)
+                put(st * 0.3 * I, at)
+        k += 1
+    # 5) braams on reveals (title, mega sale, price reveal, CTA, end)
+    for at, g in ((4.62, 0.9), (5.5, 1.0), (23.05, 0.55), (reveal, 1.2), (55.96, 0.7), (end_hit, 1.0)):
+        put(braam() * g, at)
+    fin = sum(supersaw(midi(m), 3.5) for m in (38, 50, 53, 57, 63)) / 5     # ends on a tense Dm(b9) chord
+    put(lp(fin, 2000) * env_exp(3.5, 1.4) * 1.1, end_hit)
+    out = out[:n]
+    for a, b in silences:
+        i, j = int(a * SR), int(b * SR); L = int(0.04 * SR)
+        g = np.ones(n); g[i:j] = 0.0; g[max(0, i - L):i] = np.linspace(1, 0, min(L, i)); out *= g
+    return out
+
 def main():
     tlj, voice_p, out_p = sys.argv[1:4]
     tl = json.load(open(tlj)); total = tl["total"]
@@ -149,10 +244,10 @@ def main():
     duck = np.zeros(n); a, r = np.exp(-1 / (0.03 * SR)), np.exp(-1 / (0.35 * SR)); y = 0
     for i in range(0, n, 48):
         x = active[i]; c = (a if x > y else r) ** 48; y = c * y + (1 - c) * x; duck[i:i + 48] = y
-    mus = score(total, tl["reveal"], tl.get("silences", []), tl["end_hit"])
+    mus = score_suspense(total, tl["reveal"], tl.get("silences", []), tl["end_hit"])
     vr = np.sqrt(np.mean(voice[active > 0] ** 2)); mr = np.sqrt(np.mean(mus[int(1*SR):int((total-4)*SR)] ** 2))
-    mus = np.tanh(mus / mr * vr * 0.8 / 0.8) * 0.8
-    mus = mus * (1 - 0.6 * duck)
+    mus = np.tanh(mus / mr * vr * 0.95 / 0.8) * 0.8
+    mus = mus * (1 - 0.5 * duck)
     sfx = np.zeros(n + SR * 4)
     for ev in tl["sfx"]:
         x = SFX[ev["name"]]() * ev.get("gain", 1.0)

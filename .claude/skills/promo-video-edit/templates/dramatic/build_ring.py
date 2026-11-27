@@ -254,6 +254,21 @@ A(f'tl.fromTo("#ewhere",{{opacity:0}},{{opacity:1,duration:0.3}},{END0+1.5:.3f})
 for j in range(3): A(f'tl.to("#ecta",{{scale:1.07,duration:0.27,ease:"sine.inOut",yoyo:true,repeat:1}},{END0+1.8+j*0.55:.3f});')
 S(END0 - 0.15, "whoosh_big", 0.9); S(END0 + 0.7, "impact", 0.7); S(END0 + 0.72, "ting", 0.8); S(END0 + 1.3, "pop", 0.7)
 
+
+# ---------- extra suspense SFX ----------
+S(0.0, "glitch", 0.8); S(0.02, "subdrop", 0.6); S(2.0, "glitch", 0.6)
+S(3.55, "revswell", 0.9); S(4.55, "subdrop", 0.9); S(4.6, "stinger", 0.7)
+for (bs, be, bt, bst) in BEHIND: S(bs, "boom", 0.55)
+S(16.0, "revswell_s", 0.7)
+S(25.0, "revswell", 0.8); S(26.02, "stinger", 0.9)
+S(29.95, "bigriser", 1.0)
+S(33.85, "glitch", 0.6)
+S(41.9, "revswell_s", 0.6)
+for j in range(10): S(50.6 + j * 0.36 - j * j * 0.008, "clock", 0.7)
+S(53.6, "revswell", 0.8)
+S(54.95, "revswell_s", 0.8); S(55.96, "subdrop", 0.8)
+S(END0 - 1.0, "revswell", 0.8)
+
 anim = [re.sub(r'(tl\.fromTo\("[^"]+",\{[^}]*\},\{)', r'\1immediateRender:false,', a) for a in anim]
 CSS = open("ring.css").read() + MG_CSS
 doc = f'''<!doctype html>
