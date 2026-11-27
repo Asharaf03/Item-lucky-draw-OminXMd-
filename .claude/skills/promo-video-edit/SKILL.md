@@ -74,6 +74,21 @@ stamp, thud (logos), snooker-ball clack, shutter (photos), page flip (calendar),
 confetti, shimmer, pocket (end). Voice: highpass 80, light denoise, +2.5 dB at 3.5 kHz, 3:1 compression.
 Master: **−14 LUFS, −1.2 dBTP**.
 
+## Dramatic variant ("dramatic", "suspen", "orang tertunggu-tunggu") — templates/dramatic/
+
+Approved structure from the Ring Titanium promo (Immortal Cue Station, host Acap Trump, Nov 2026):
+- **Hook**: speaker blurred/dark, customer DM bubbles pile up with accelerating pings + a DM counter (1→99+), heartbeat and clock.
+  Use the speaker's own line about people asking ("bos, bila nak buat promosi?") moved to the start.
+- **Title**: 2 s black card, "PENANTIAN BERAKHIR" typed letter by letter, then braam + "MEGA SALE / <PRODUCT>" slam over B-roll.
+- **Price climax** reordered: old price first (silver tag, red slash), two hard silences with heartbeats and a push-in,
+  then the new price explodes (flash, rotating gold rays, sparks, shake), and the music switches to epic.
+- **Motion graphic** (`mg_svg.py`): product spec card with metallic product art, element tile, icons + connector lines
+  drawn in sequence. Only state facts the speaker said.
+- **Palette**: night violet `#0d0b16`, titanium silver gradient text, gold `#f2c230`, red `#ff3131`.
+- **Score** (`audio_drama.py`): drone + tremolo strings + heartbeats until the reveal, braams on reveals, hard silences,
+  then 90 BPM taiko + string ostinato (D minor), final chord on the end card. Heartbeats inside silences go on the SFX track.
+- Keep every overlay off the face: for a seated host, use the wall above the head and the torso band just above captions.
+
 ## Pipeline (templates/)
 
 1. `cut.py` — scene list of (src_in, src_out) → frame-snapped concat, 12–15 ms audio fades → `main_cut.mp4` + `voice_raw.wav` + `edl.json`.
