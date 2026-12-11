@@ -1,0 +1,369 @@
+<title>Storyboard Lucky Draw OminXMd</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one long reel — each scene is a row: phone-frame mock | edit notes. Snooker felt + brass, deliberate single dark look. */
+:root{
+  --felt:#0d2a1f; --felt-2:#123829; --baize:#1d5a3f; --brass:#d8b25a; --brass-dim:#9c8045;
+  --chalk:#eef3ef; --muted:#a9bdb2; --red:#e2483d; --line:#2a4f3e;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--felt);color:var(--chalk);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line);padding-bottom:28px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,76px);line-height:.95;margin:0;letter-spacing:.01em;text-wrap:balance}
+h1 small{display:block;font-family:var(--body);font-size:.26em;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:10px}
+h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;letter-spacing:.02em}
+.specs{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--felt-2)}
+.chip b{color:var(--chalk);font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.panel{background:var(--felt-2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.panel h3{margin:0 0 8px;font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.panel ul{margin:0;padding-left:18px}
+.panel li{margin:4px 0}
+.cut{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}
+
+/* type specimen */
+.specimen{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}
+.specimen .s{font-family:var(--body);font-weight:600;font-size:15px;color:var(--chalk);letter-spacing:.04em;text-transform:uppercase}
+.specimen .b{font-family:var(--display);font-size:48px;color:var(--brass);text-transform:uppercase}
+.specimen .b.r{color:var(--red)}
+
+/* scenes */
+.scene{display:grid;grid-template-columns:200px 1fr;gap:24px;padding-top:28px;border-top:1px solid var(--line)}
+@media (max-width:640px){.scene{grid-template-columns:1fr}.phone{max-width:220px}}
+.phone{position:relative;aspect-ratio:9/16;width:100%;max-width:100%;border-radius:18px;overflow:hidden;background:#000;border:2px solid #000;box-shadow:0 0 0 1px var(--line)}
+.phone>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone .behind{position:absolute;left:0;right:0;top:16%;text-align:center;font-family:var(--display);font-size:46px;line-height:.9;color:rgba(216,178,90,.55);text-transform:uppercase;letter-spacing:.01em}
+.phone .cap{position:absolute;left:8px;right:8px;bottom:14%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.phone .cap .s{font-family:var(--body);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.phone .cap .b{font-family:var(--display);font-size:24px;text-transform:uppercase;color:var(--brass)}
+.phone .logo{position:absolute;top:3%;width:19%;z-index:3;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+.phone .logo.l{left:4%}.phone .logo.r{right:4%;border-radius:50%}
+.phone .vid{position:absolute;width:38%;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:2px solid var(--brass);box-shadow:0 8px 18px rgba(0,0,0,.65);z-index:2}
+.phone .vid img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .vid span{position:absolute;left:4px;bottom:4px;font-family:var(--mono);font-size:8px;background:rgba(0,0,0,.7);color:var(--brass);padding:1px 4px;border-radius:3px}
+.phone .ov{position:absolute;width:44%;border-radius:6px;border:2px solid var(--brass);box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.phone .tag{position:absolute;font-family:var(--display);background:var(--red);color:#fff;padding:2px 8px;font-size:16px;transform:rotate(-6deg)}
+.phone .lt{position:absolute;left:8px;bottom:34%;background:var(--brass);color:var(--felt);font-family:var(--display);font-size:14px;padding:2px 8px}
+.meta{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tc{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.tc .time{font-family:var(--mono);font-size:13px;color:var(--brass)}
+.tc .src{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.vo{font-size:16px;border-left:3px solid var(--brass-dim);padding-left:12px;margin:0;color:var(--chalk)}
+.vo em{font-style:normal;color:var(--muted)}
+dl{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;margin:0}
+@media (max-width:480px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:2px}
+dd{margin:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs img{height:84px;width:auto;border-radius:6px;border:1px solid var(--line)}
+.sfx{font-family:var(--mono);font-size:12.5px;color:var(--chalk)}
+.sfx span{display:inline-block;background:var(--baize);border-radius:4px;padding:1px 6px;margin:2px 4px 2px 0}
+
+.q{background:var(--baize);border-radius:10px;padding:20px 22px}
+.q ol{margin:8px 0 0;padding-left:20px}
+.q li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+td.t{font-family:var(--mono);font-size:12.5px;color:var(--brass);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){.phone .tag{transition:transform .2s}.phone:hover .tag{transform:rotate(0) scale(1.08)}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Storyboard · Video Commercial · Untuk kelulusan</div>
+  <h1>Kayu RM1,899. Baju RM55. <small>Lucky draw OminXMd Classic × MYMG Snooker Tournament 2026</small></h1>
+  <div class="specs">
+    <span class="chip">Format <b>9:16 · 1080×1920</b></span>
+    <span class="chip">Durasi <b>±57 s</b> (asal 70 s)</span>
+    <span class="chip">Alat <b>HyperFrames</b> (HTML → MP4)</span>
+    <span class="chip">Bahasa <b>Melayu</b></span>
+    <span class="chip">Sumber <b>1 video utama + 5 klip kayu (overlay) + 10 gambar</b></span>
+  </div>
+</header>
+
+<section class="grid2">
+  <div class="panel">
+    <h3>Konsep</h3>
+    <p style="margin:0">Iklan pantas gaya TikTok/Reels. Warna ikut dunia snooker: hijau baize + emas tembaga, merah untuk harga. Kata kunci besar bergerak <b>di belakang MatDan</b> (badan beliau dipotong keluar dari latar, teks duduk antara latar dan badan). Kapsyen depan bertukar saiz: perkataan biasa kecil, kata kunci besar.</p>
+  </div>
+  <div class="panel">
+    <h3>Klip kayu sebagai overlay</h3><p style="margin:0 0 14px">Kelima-lima klip kayu (IMG_5883–5887, 2–4 s setiap satu) dipapar sebagai tingkap video berbingkai emas di atas MatDan, bukan potongan skrin penuh. MatDan kekal kelihatan sepanjang video.</p>
+    <h3>Logo tetap</h3><p style="margin:0 0 14px">Logo M.Y.M.G Snooker di <b>kiri atas</b> dan lencana Persatuan Biliard Negeri Terengganu di <b>kanan atas</b>, kekal sepanjang video.</p>
+    <h3>Gaya kapsyen (kecil ↔ besar)</h3>
+    <div class="specimen">
+      <span class="s">Kayu ni untuk</span>
+      <span class="b">Lucky Draw</span>
+      <span class="s">baju hanya</span>
+      <span class="b r">RM55</span>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Bahagian yang dibuang</h3>
+    <ul>
+      <li>Pengisi: <span class="cut">"Okey"</span> ×6, <span class="cut">"Alright"</span> ×3, <span class="cut">"Ciao. Terima kasih ×3"</span> di hujung</li>
+      <li>Jeda senyap 0.3–1 s antara ayat</li>
+      <li>Soalan "Kayu ni untuk apa?" (11.1–12.2 s) dipindah: jawapannya jadi hook</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Pembetulan transkrip</h3>
+    <ul>
+      <li>Nama hos: <b>MatDan</b></li>
+      <li>Nama penuh kayu: <b>OminXMd Classic</b> (MatDan sebut "klasik", kapsyen tulis "Classic")</li>
+      <li>"Biliet" → <b>Biliard</b></li>
+      <li>"konten" → <b>contact</b></li>
+      <li>"pembeliakan baju" → <b>pembelian baju</b></li>
+      <li>"MYMG" dipapar sebagai <b>M.Y.M.G</b> (ikut logo)</li>
+    </ul>
+  </div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:4px">
+  <h2>Babak demi babak</h2>
+  <p style="margin:0;color:var(--muted)">Masa kiri = masa dalam video siap. "Sumber" = masa dalam IMG_5872.MOV.</p>
+</section>
+
+<!-- 1 HOOK -->
+<article class="scene">
+  <div class="phone">
+    <img class="logo l" src="img_8639.jpg" alt="Logo M.Y.M.G Snooker">
+    <img class="logo r" src="img_1e13.jpg" alt="Lencana Persatuan Biliard Terengganu">
+    <img class="bg" src="m_13.5.jpg" alt="MatDan" style="filter:blur(3px) brightness(.6)">
+    <div class="vid" style="left:31%;top:14%;width:40%;transform:rotate(-4deg)"><img src="b5886.jpg" alt="Overlay video 5886"><span>▶ 5886</span></div>
+    <div class="cap" style="bottom:12%"><span class="s">Menang kayu</span><span class="b" style="font-size:34px">RM1,899</span><span class="s">dengan hanya</span><span class="b" style="font-size:40px;color:var(--red)">RM55?!</span></div>
+  </div>
+  <div class="meta">
+    <div class="tc"><h2>1 · Hook</h2><span class="time">00:00 – 00:03</span><span class="src">Latar 12.5–14.6 s (kabur) + overlay video IMG_5886</span></div>
+    <p class="vo">"Kayu ni untuk <b>lucky draw</b>."</p>
+    <dl>
+      <dt>Overlay</dt><dd>MatDan di latar (kabur, gelap). Tingkap video IMG_5886 (kayu atas meja) terbang masuk dari bawah ke tengah, berpusing sedikit, dimainkan 1.5× laju. Angka harga naik ala kaunter RM0 → RM1,899, lalu stamp merah "RM55?!".</dd>
+      <dt>Motion</dt><dd>Kilat cahaya emas menyapu kayu, shake ringan pada stamp.</dd>
+      <dt>SFX</dt><dd class="sfx"><span>riser</span><span>whoosh</span><span>tick-tick kaunter</span><span>impact + cash "ka-ching"</span></dd>
+    </dl>
+  </div>
+</article>
+
+<!-- 2 INTRO -->
+<article class="scene">
+  <div class="phone">
+    <img class="logo l" src="img_8639.jpg" alt="Logo M.Y.M.G Snooker">
+    <img class="logo r" src="img_1e13.jpg" alt="Lencana Persatuan Biliard Terengganu">
+    <img class="bg" src="m_1.jpg" alt="MatDan di meja snooker">
+    <div class="behind">YO!</div>
+    <div class="lt">MATDAN · OminXMd</div>
+    <div class="cap"><span class="s">bersama dengan aku</span><span class="b" style="text-transform:none">MatDan</span></div>
+  </div>
+  <div class="meta">
+    <div class="tc"><h2>2 · Salam</h2><span class="time">00:03 – 00:05</span><span class="src">0.0 – 2.0 s</span></div>
+    <p class="vo">"Yo, what's good, what's good, bersama dengan aku MatDan."</p>
+    <dl>
+      <dt>Visual</dt><dd>Zoom-in 108% → 100%. Lower-third emas nama "MatDan".</dd>
+      <dt>Belakang</dt><dd>"YO!" gergasi di belakang badan.</dd>
+      <dt>SFX</dt><dd class="sfx"><span>swoosh lower-third</span></dd>
+    </dl>
+  </div>
+</article>
+
+<!-- 3 PRODUCT -->
+<article class="scene">
+  <div class="phone">
+    <img class="logo l" src="img_8639.jpg" alt="Logo M.Y.M.G Snooker">
+    <img class="logo r" src="img_1e13.jpg" alt="Lencana Persatuan Biliard Terengganu">
+    <img class="bg" src="m_6.jpg" alt="MatDan pegang kayu">
+    <div class="behind" style="text-transform:none">OminX<br>Md</div>
+    <img class="ov" src="IMG_8697.jpg" alt="" style="right:6px;top:22%;width:36%;transform:rotate(4deg)">
+    <div class="vid" style="left:6px;top:20%;width:32%;transform:rotate(-4deg)"><img src="b5883.jpg" alt="Overlay video 5883"><span>▶ 5883</span></div>
+    <span class="tag" style="left:10px;top:62%">RM1,899</span>
+    <div class="cap"><span class="s">OminXMd</span><span class="b">Classic</span></div>
+  </div>
+  <div class="meta">
+    <div class="tc"><h2>3 · Produk</h2><span class="time">00:05 – 00:12</span><span class="src">3.1 – 10.1 s</span></div>
+    <p class="vo">"Dekat aku ni ada satu <b>OminXMd Classic</b> <em>(sebutan: model klasik)</em> yang berharga RM1,899."</p>
+    <dl>
+      <dt>Overlay</dt><dd>Kad foto IMG_8697 (logo O'Min × M Classic) melayang masuk dari kanan; tingkap video IMG_5883 (butt kayu berlogo) masuk dari kiri semasa "OminXMd Classic" dan berhenti pada logo.</dd>
+      <dt>Belakang</dt><dd>"OminXMd" besar (ejaan jenama dikekalkan, tidak huruf besar semua), lalu bertukar "RM1,899".</dd>
+      <dt>Motion</dt><dd>Price tag merah pop + condong; garis emas melukis bentuk kayu.</dd>
+      <dt>SFX</dt><dd class="sfx"><span>pop</span><span>ka-ching</span></dd>
+    </dl>
+    <div class="thumbs"><img src="IMG_8697.jpg" alt="IMG_8697"><img src="b5883.jpg" alt="IMG_5883"></div>
+  </div>
+</article>
+
+<!-- 4 EVENT -->
+<article class="scene">
+  <div class="phone">
+    <img class="logo l" src="img_8639.jpg" alt="Logo M.Y.M.G Snooker">
+    <img class="logo r" src="img_1e13.jpg" alt="Lencana Persatuan Biliard Terengganu">
+    <img class="bg" src="m_20.jpg" alt="MatDan menerangkan">
+    <div class="behind">MYMG<br>2026</div>
+    <img class="ov" src="img_8639.jpg" alt="" style="left:6px;top:20%;width:40%;transform:rotate(-5deg)">
+    <img class="ov" src="img_1e13.jpg" alt="" style="right:6px;top:20%;width:36%;border-radius:50%;transform:rotate(6deg)">
+    <div class="cap"><span class="s">snooker</span><span class="b">Tournament</span></div>
+  </div>
+  <div class="meta">
+    <div class="tc"><h2>4 · Acara</h2><span class="time">00:12 – 00:23</span><span class="src">15.5 – 25.9 s + 26.4 – 32.1 s</span></div>
+    <p class="vo">"Untuk lucky draw bersempena dengan MYMG Snooker Tournament anjuran Persatuan Biliard Negeri Terengganu. Jadi MYMG ada menganjurkan satu tournament."</p>
+    <dl>
+      <dt>Overlay</dt><dd>Logo M.Y.M.G (kiri atas) + lencana Persatuan (kanan atas) membesar ke tengah sekejap, kemudian kembali ke sudut. Pada "tournament", poster IMG_63a8 slide naik penuh skrin 1.5 s (tarikh 30/11 – 8/12).</dd>
+      <dt>Belakang</dt><dd>"MYMG" → "TERENGGANU".</dd>
+      <dt>SFX</dt><dd class="sfx"><span>thud ×2</span><span>sorakan penonton ringan</span><span>bunyi bola snooker berlaga</span></dd>
+    </dl>
+    <div class="thumbs"><img src="img_8639.jpg" alt="Logo MYMG"><img src="img_1e13.jpg" alt="Lencana Persatuan"><img src="img_63a8.jpg" alt="Poster MYMG"></div>
+  </div>
+</article>
+
+<!-- 5 OFFER -->
+<article class="scene">
+  <div class="phone">
+    <img class="logo l" src="img_8639.jpg" alt="Logo M.Y.M.G Snooker">
+    <img class="logo r" src="img_1e13.jpg" alt="Lencana Persatuan Biliard Terengganu">
+    <img class="bg" src="m_36.jpg" alt="MatDan">
+    <div class="behind" style="color:rgba(226,72,61,.6)">RM55</div>
+    <img class="ov" src="img_6ef2.jpg" alt="" style="left:4px;top:30%;width:40%;transform:rotate(-7deg)">
+    <img class="ov" src="img_e2df.jpg" alt="" style="right:4px;top:30%;width:40%;transform:rotate(7deg)">
+    <div class="cap"><span class="s">harga baju hanya</span><span class="b" style="color:var(--red)">RM55</span></div>
+  </div>
+  <div class="meta">
+    <div class="tc"><h2>5 · Tawaran</h2><span class="time">00:23 – 00:33</span><span class="src">33.2 – 41.7 s</span></div>
+    <p class="vo">"Jadi dia ada jualan baju. Harga baju hanya RM55 sahaja. Dan korang layak untuk memenangi cabutan bertuah."</p>
+    <dl>
+      <dt>Overlay</dt><dd>Jersi depan + belakang berpusing masuk dari dua sisi (3D flip). Pada "cabutan bertuah", jersi keluar, tingkap video IMG_5884 (kayu panjang dengan latar kayu-kayu lain) naik dari bawah + konfeti emas.</dd>
+      <dt>Belakang</dt><dd>"RM55" merah gergasi, berdenyut ikut suara.</dd>
+      <dt>SFX</dt><dd class="sfx"><span>whoosh ×2</span><span>ka-ching</span><span>konfeti pop</span></dd>
+    </dl>
+    <div class="thumbs"><img src="img_6ef2.jpg" alt="Jersi belakang"><img src="img_e2df.jpg" alt="Jersi depan"><img src="b5884.jpg" alt="Klip IMG_5884"></div>
+  </div>
+</article>
+
+<!-- 6 PRIZE -->
+<article class="scene">
+  <div class="phone">
+    <img class="logo l" src="img_8639.jpg" alt="Logo M.Y.M.G Snooker">
+    <img class="logo r" src="img_1e13.jpg" alt="Lencana Persatuan Biliard Terengganu">
+    <img class="bg" src="m_46.jpg" alt="MatDan">
+    <div class="behind">HADIAH</div>
+    <div class="vid" style="left:6px;top:18%;width:40%;transform:rotate(-3deg)"><img src="b5887.jpg" alt="Overlay video 5887"><span>▶ 5887</span></div>
+    <img class="ov" src="IMG_8695.jpg" alt="" style="right:6px;top:30%;width:36%;transform:rotate(5deg)">
+    <div class="cap"><span class="s">hadiah utama</span><span class="b"><span style="text-transform:none">OminXMd</span> Classic</span></div>
+    <span class="tag" style="right:10px;top:62%">RM1,899</span>
+  </div>
+  <div class="meta">
+    <div class="tc"><h2>6 · Hadiah</h2><span class="time">00:33 – 00:40</span><span class="src">42.5 – 49.3 s</span></div>
+    <p class="vo">"Iaitu antara-antara hadiah ni lah, iaitu <b>OminXMd Classic</b> <em>(sebutan: klasik)</em> yang berharga RM1,899."</p>
+    <dl>
+      <dt>Overlay</dt><dd>MatDan kekal di latar. Tingkap video IMG_5887 (logo butt) di kiri; di kanan, kad foto bertukar ikut rentak: IMG_8695 (set penuh) → IMG_8691 (dalam case) → IMG_8694 (atas).</dd>
+      <dt>Motion</dt><dd>Kilat emas melintasi kayu, label "UNBOXING PRIZE".</dd>
+      <dt>SFX</dt><dd class="sfx"><span>shimmer</span><span>shutter klik ×3</span></dd>
+    </dl>
+    <div class="thumbs"><img src="IMG_8695.jpg" alt="IMG_8695"><img src="IMG_8691.jpg" alt="IMG_8691"><img src="b5887.jpg" alt="IMG_5887"></div>
+  </div>
+</article>
+
+<!-- 7 HOW TO JOIN -->
+<article class="scene">
+  <div class="phone">
+    <img class="logo l" src="img_8639.jpg" alt="Logo M.Y.M.G Snooker">
+    <img class="logo r" src="img_1e13.jpg" alt="Lencana Persatuan Biliard Terengganu">
+    <img class="bg" src="m_52.jpg" alt="MatDan">
+    <div class="behind">JOIN</div>
+    <div style="position:absolute;left:8px;right:8px;top:36%;display:flex;flex-direction:column;gap:6px">
+      <span class="lt" style="position:static;align-self:flex-start">① BELI BAJU</span>
+      <span class="lt" style="position:static;align-self:flex-start">② CONTACT NO. DI POSTER</span>
+    </div>
+    <div class="cap"><span class="s">macam mana nak</span><span class="b">Join?</span></div>
+  </div>
+  <div class="meta">
+    <div class="tc"><h2>7 · Cara sertai</h2><span class="time">00:40 – 00:45</span><span class="src">49.7 – 52.4 s + 53.1 – 56.1 s</span></div>
+    <p class="vo">"Jadi macam mana nak join? Beli baju. Terus contact nombor telefon dekat poster. Beli baju dengan kita."</p>
+    <dl>
+      <dt>Motion</dt><dd>Kad langkah ① ② slide masuk satu demi satu. Pada "poster", potongan bahagian kenalan poster zoom masuk.</dd>
+      <dt>SFX</dt><dd class="sfx"><span>tick ①</span><span>tick ②</span><span>phone buzz</span></dd>
+    </dl>
+  </div>
+</article>
+
+<!-- 8 DATE + URGENCY -->
+<article class="scene">
+  <div class="phone">
+    <img class="logo l" src="img_8639.jpg" alt="Logo M.Y.M.G Snooker">
+    <img class="logo r" src="img_1e13.jpg" alt="Lencana Persatuan Biliard Terengganu">
+    <img class="bg" src="m_59.jpg" alt="MatDan">
+    <div class="behind">8.12<br>2026</div>
+    <span class="tag" style="left:10px;top:60%;font-size:13px">BAJU TERHAD!</span>
+    <div class="vid" style="right:6px;top:20%;width:32%;transform:rotate(4deg)"><img src="b5885.jpg" alt="Overlay video 5885"><span>▶ 5885</span></div>
+    <div class="cap"><span class="s">cabutan bertuah</span><span class="b">8 Disember</span></div>
+  </div>
+  <div class="meta">
+    <div class="tc"><h2>8 · Tarikh &amp; desakan</h2><span class="time">00:45 – 00:54</span><span class="src">57.3 – 62.1 s · 62.4 – 64.0 s · 65.2 – 67.7 s</span></div>
+    <p class="vo">"And then, kita akan buat cabutan bertuah pada 8 Disember 2026. Jadi baju pun tak banyak. Jadi terus contact admin untuk pembelian baju."</p>
+    <dl>
+      <dt>Overlay</dt><dd>Tingkap video IMG_5885 (kayu yang akan dicabut) di kanan atas semasa "cabutan bertuah", dengan label "Hadiah menunggu".</dd>
+      <dt>Motion</dt><dd>Kalendar flip ke 8 DIS. Pada "tak banyak", stamp merah "BAJU TERHAD" + bar stok menurun.</dd>
+      <dt>Belakang</dt><dd>"8.12.2026" gergasi.</dd>
+      <dt>SFX</dt><dd class="sfx"><span>page flip</span><span>stamp thud</span><span>jam berdetik</span></dd>
+    </dl>
+  </div>
+</article>
+
+<!-- 9 CTA -->
+<article class="scene">
+  <div class="phone">
+    <img class="logo l" src="img_8639.jpg" alt="Logo M.Y.M.G Snooker">
+    <img class="logo r" src="img_1e13.jpg" alt="Lencana Persatuan Biliard Terengganu">
+    <img class="bg" src="img_63a8.jpg" alt="Poster MYMG">
+    <div class="cap" style="bottom:6%"><span class="s">jumpa korang</span><span class="b">Di sana!</span></div>
+  </div>
+  <div class="meta">
+    <div class="tc"><h2>9 · End card</h2><span class="time">00:54 – 00:57</span><span class="src">68.1 – 69.3 s</span></div>
+    <p class="vo">"Jumpa korang nanti di sana. Ciao." <em>(Terima kasih ×3 dibuang)</em></p>
+    <dl>
+      <dt>Visual</dt><dd>MatDan → transisi wipe ke end card: poster + logo MYMG + logo OminXMd, butang "Contact admin sekarang" berdenyut.</dd>
+      <dt>SFX</dt><dd class="sfx"><span>whoosh</span><span>impact akhir</span><span>bola masuk poket</span></dd>
+    </dl>
+  </div>
+</article>
+
+<section class="panel">
+  <h3>Transkrip penuh (asal) · tanda potong</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Masa</th><th>Ayat</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="t">00.0–02.0</td><td>Yo, what's good, what's good, bersama dengan aku MatDan.</td><td>Babak 2</td></tr>
+      <tr><td class="t">02.2–02.3</td><td class="cut">Okey.</td><td>Buang</td></tr>
+      <tr><td class="t">03.1–10.1</td><td>Dekat aku ni, ada satu OminXMd Classic yang berharga RM1,899.</td><td>Babak 3</td></tr>
+      <tr><td class="t">11.1–12.2</td><td class="cut">Kayu ni untuk apa?</td><td>Buang</td></tr>
+      <tr><td class="t">12.5–14.6</td><td>Kayu ni untuk lucky draw.</td><td>Babak 1 (hook)</td></tr>
+      <tr><td class="t">15.5–25.9</td><td>Untuk lucky draw bersempena dengan MYMG Snooker Tournament anjuran Persatuan Biliard Negeri Terengganu.</td><td>Babak 4</td></tr>
+      <tr><td class="t">26.4–32.1</td><td>Jadi, MYMG ada menganjurkan satu tournament.</td><td>Babak 4</td></tr>
+      <tr><td class="t">33.2–41.7</td><td>Jadi, dia ada jualan baju. Jadi, harga baju hanya RM55 sahaja. Dan korang layak untuk memenangi cabutan bertuah.</td><td>Babak 5</td></tr>
+      <tr><td class="t">42.5–49.3</td><td>Iaitu antara-antara hadiah ni lah. Iaitu OminXMd Classic yang berharga RM1,899.</td><td>Babak 6</td></tr>
+      <tr><td class="t">49.7–56.1</td><td>Jadi, macam mana nak join? Beli baju. Terus contact nombor telefon dekat poster. Beli baju dengan kita.</td><td>Babak 7</td></tr>
+      <tr><td class="t">57.3–67.7</td><td>And then, kita akan buat cabutan bertuah pada 8 Disember 2026. Jadi, baju pun tak banyak. Jadi, terus contact admin untuk pembelian baju.</td><td>Babak 8</td></tr>
+      <tr><td class="t">68.1–69.3</td><td>Jumpa korang nanti di sana. Ciao.</td><td>Babak 9</td></tr>
+      <tr><td class="t">69.3–70.2</td><td class="cut">Terima kasih. Terima kasih. Terima kasih.</td><td>Buang</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="q">
+  <h2>Perlu keputusan anda sebelum edit</h2>
+  <ol>
+    <li><b>Hook</b>: setuju buka dengan "Kayu ni untuk lucky draw" + RM1,899 vs RM55?</li>
+    <li><b>Muzik latar</b>: tiada fail muzik dalam folder. Saya boleh hasilkan beat ringkas sendiri, atau anda hantar lagu (bebas hak cipta).</li>
+    <li><b>Nombor telefon</b>: papar nombor admin dari poster dalam video?</li>
+    <li><b>Versi</b>: satu versi ±57 s sahaja, atau tambah potongan pendek 15–20 s untuk iklan berbayar?</li>
+  </ol>
+</section>
+</div>

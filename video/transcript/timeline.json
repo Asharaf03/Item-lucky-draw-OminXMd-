@@ -1,0 +1,325 @@
+{
+ "total": 51.6,
+ "sfx": [
+  {
+   "t": 0.0,
+   "name": "impact",
+   "gain": 1.0
+  },
+  {
+   "t": 0.02,
+   "name": "whoosh_big",
+   "gain": 0.8
+  },
+  {
+   "t": 0.18,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 0.28,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 0.38,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 0.48,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 0.58,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 0.68,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 0.78,
+   "name": "kaching",
+   "gain": 0.9
+  },
+  {
+   "t": 1.36,
+   "name": "stamp",
+   "gain": 1.0
+  },
+  {
+   "t": 1.847,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 2.22,
+   "name": "whoosh_small",
+   "gain": 0.8
+  },
+  {
+   "t": 3.813,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 4.98,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 7.58,
+   "name": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "t": 7.62,
+   "name": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 7.68,
+   "name": "kaching",
+   "gain": 0.8
+  },
+  {
+   "t": 9.713,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 12.12,
+   "name": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 12.5,
+   "name": "thud",
+   "gain": 0.9
+  },
+  {
+   "t": 13.9,
+   "name": "clack",
+   "gain": 0.7
+  },
+  {
+   "t": 14.72,
+   "name": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 15.1,
+   "name": "thud",
+   "gain": 0.9
+  },
+  {
+   "t": 17.1,
+   "name": "clack",
+   "gain": 0.7
+  },
+  {
+   "t": 19.2,
+   "name": "riser",
+   "gain": 0.7
+  },
+  {
+   "t": 19.83,
+   "name": "whoosh_big",
+   "gain": 0.9
+  },
+  {
+   "t": 19.95,
+   "name": "impact",
+   "gain": 0.6
+  },
+  {
+   "t": 20.88,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 21.28,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 23.13,
+   "name": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 23.15,
+   "name": "kaching",
+   "gain": 0.9
+  },
+  {
+   "t": 23.93,
+   "name": "whoosh_small",
+   "gain": 0.8
+  },
+  {
+   "t": 26.68,
+   "name": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "t": 27.3,
+   "name": "confetti",
+   "gain": 1.0
+  },
+  {
+   "t": 28.18,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 28.45,
+   "name": "shimmer",
+   "gain": 0.8
+  },
+  {
+   "t": 28.58,
+   "name": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "t": 31.35,
+   "name": "shutter",
+   "gain": 0.8
+  },
+  {
+   "t": 32.45,
+   "name": "shutter",
+   "gain": 0.8
+  },
+  {
+   "t": 33.13,
+   "name": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 33.2,
+   "name": "kaching",
+   "gain": 0.6
+  },
+  {
+   "t": 33.55,
+   "name": "shutter",
+   "gain": 0.8
+  },
+  {
+   "t": 34.68,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 36.1,
+   "name": "tick",
+   "gain": 0.9
+  },
+  {
+   "t": 36.85,
+   "name": "tick",
+   "gain": 0.9
+  },
+  {
+   "t": 37.6,
+   "name": "buzz",
+   "gain": 0.9
+  },
+  {
+   "t": 39.647,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 40.28,
+   "name": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "t": 40.4,
+   "name": "shimmer",
+   "gain": 0.6
+  },
+  {
+   "t": 42.33,
+   "name": "pageflip",
+   "gain": 1.0
+  },
+  {
+   "t": 44.38,
+   "name": "stamp",
+   "gain": 1.0
+  },
+  {
+   "t": 44.6,
+   "name": "clock",
+   "gain": 0.6
+  },
+  {
+   "t": 44.85,
+   "name": "clock",
+   "gain": 0.6
+  },
+  {
+   "t": 45.1,
+   "name": "clock",
+   "gain": 0.6
+  },
+  {
+   "t": 45.33,
+   "name": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 45.35,
+   "name": "clock",
+   "gain": 0.6
+  },
+  {
+   "t": 45.6,
+   "name": "clock",
+   "gain": 0.6
+  },
+  {
+   "t": 45.85,
+   "name": "clock",
+   "gain": 0.6
+  },
+  {
+   "t": 48.05,
+   "name": "whoosh_big",
+   "gain": 1.0
+  },
+  {
+   "t": 48.45,
+   "name": "impact",
+   "gain": 0.8
+  },
+  {
+   "t": 48.65,
+   "name": "pocket",
+   "gain": 0.8
+  },
+  {
+   "t": 49.1,
+   "name": "pop",
+   "gain": 0.7
+  },
+  {
+   "t": 50.5,
+   "name": "impact",
+   "gain": 0.7
+  },
+  {
+   "t": 50.5,
+   "name": "shimmer",
+   "gain": 0.6
+  }
+ ]
+}
